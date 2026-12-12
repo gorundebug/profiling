@@ -203,26 +203,13 @@ Redpanda is not started, every framework implementation disables the
 `orderProcessed` endpoint, and native implementations receive no Kafka
 configuration. That remains the default `--scenario normal` behavior.
 
-## Temporal and DurableCall profiling
+## TypeScript failure-path profiling
 
-The normal profiler leaves Cron and Temporal disabled and starts no Automation
-Service or Temporal infrastructure. Profile the durable path explicitly with:
+The default profiler keeps Cron, Temporal and Automation Service disabled. No
+Temporal profile is provided for the current Automation graph; the obsolete
+scheduled nested-Activity runner is not replaced with a non-comparable scenario.
 
-```bash
-make durable ARGS="--cores 2 --duration 20 --jobs 10000"
-```
-
-This runs Go, Python, and TypeScript sequentially, starts the generated
-Automation Service with real Temporal/PostgreSQL, pauses periodic admission,
-queues a deterministic Schedule backfill, and samples the complete endpoint →
-graph → `DurableCall` → result path. Outputs are stored separately under
-`examples/.artifacts/durable/`, including folded stacks, flamegraphs, ranked
-top tables, and per-language summaries. Native, Rust, and C++ variants are not
-listed because they do not have a production Temporal SDK implementation. Use
-`make durable-quick` only after the corresponding images and profiler sidecar
-have already been built.
-
-TypeScript framework/native CPU profiling also supports explicit failure-path
+TypeScript framework/native CPU profiling supports explicit failure-path
 experiments:
 
 ```bash
